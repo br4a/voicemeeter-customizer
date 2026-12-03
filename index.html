@@ -56,6 +56,12 @@
   .note { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 12px; }
   .note a { color: #cfcfd6; }
   .err { color: #ff8a8a; max-width: 520px; text-align: center; }
+  .dcursor { position: fixed; z-index: 99; pointer-events: none; transform: translate(-3px, -2px); filter: drop-shadow(0 2px 3px #000a); }
+  .dcursor.click::before { content: ""; position: absolute; left: -14px; top: -14px; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #ffffffcc; }
+  .huepop { position: fixed; z-index: 98; width: 244px; height: 34px; padding: 8px; background: #1b1b22; border: 1px solid #3a3a46; border-radius: 10px; box-shadow: 0 10px 30px #000a; }
+  .huebar { height: 16px; border-radius: 8px; background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, #f0f, red); }
+  .huek { position: absolute; top: 6px; width: 12px; height: 20px; border-radius: 4px; border: 2px solid #fff; box-shadow: 0 0 0 1px #000; }
+  .toast { position: fixed; right: 24px; bottom: 24px; background: #1f9d55; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; box-shadow: 0 10px 30px #000a; z-index: 97; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } aside { border: 0; } }
 </style>
 </head>

@@ -303,4 +303,9 @@ function buildUI() {
   applyPreset("inferno");
   // default preview: a real Voicemeeter screenshot (falls back to the theme sheet if missing)
   try { const r = await fetch("assets/sample_voicemeeter.png"); if (r.ok) await useScreenshot(await r.blob()); } catch (e) {}
+  window.studio = { state, randomTheme, syncInputs, refresh, showSheet: () => document.getElementById("sheetBtn").click() };
+  if (new URLSearchParams(location.search).has("demo")) {
+    await new Promise(ok => { const s = document.createElement("script"); s.src = "demo.js"; s.onload = ok; document.body.appendChild(s); });
+    await window.runDemo();
+  }
 })();
