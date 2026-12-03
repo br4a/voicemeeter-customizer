@@ -1,4 +1,4 @@
-// Voicemeeter Theme Studio - by Bara'a (br4a)
+// VoiceMeeter Customizer - by Bara'a (br4a)
 // Recolours the CC0 Catppuccin Mocha atlas for VoiceMeeter Chroma in the browser and exports a ready theme.
 "use strict";
 
@@ -20,7 +20,7 @@ const SLOTS = [
   { key: "teal",      label: "Extra accent",      group: "accent", hint: "Mono, K-buttons, small details" },
 ];
 
-// presets = the 12 themes from github.com/br4a/voicemeeter-chroma-themes
+// presets = the 12 themes from github.com/br4a/voicemeeter-skins
 const PRESETS = {
   inferno:        ["Inferno",        "#0a0a0a", "#262626", "#ececec", "#ff1a3c", "#ff4d6d", "#ff7a1a", "#f2f2f2", "#ff1a3c", "#b3001b", "square", 4],
   crimson_night:  ["Crimson Night",  "#0d0707", "#2b1818", "#e8dede", "#c1121f", "#e5383b", "#8d0f1c", "#d9d9d9", "#e5383b", "#660708", "square", 12],
@@ -120,7 +120,7 @@ function buildYaml(template, s, eng) {
     return `${n}:${sp}"${v}"`;
   });
   y = y.replace('"#6f8ca0": *surface2', `"#6f8ca0": "${rgb2hex(eng.at(0.3 + 0.5 * s.labels / 100))}"`);
-  return `# Made with Voicemeeter Theme Studio - https://github.com/br4a/voicemeeter-theme-studio\n` + y;
+  return `# Made with VoiceMeeter Customizer - https://github.com/br4a/voicemeeter-customizer\n` + y;
 }
 
 // ---------- BMP (24-bit) + ZIP (stored) writers ----------
@@ -264,7 +264,7 @@ async function exportTheme() {
      potato: ${name}
 3. Restart Voicemeeter with VoiceMeeter Chroma (https://github.com/emkaix/voicemeeter-chroma).
 
-Made with Voicemeeter Theme Studio by Bara'a (br4a).
+Made with VoiceMeeter Customizer by Bara'a (br4a).
 `) });
   const a = document.createElement("a"); a.href = URL.createObjectURL(makeZip(files)); a.download = `${name}.zip`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);

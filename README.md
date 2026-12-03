@@ -1,4 +1,4 @@
-# Voicemeeter Theme Studio
+# VoiceMeeter Customizer
 
 Design your own theme for **Voicemeeter Banana** and **Voicemeeter Potato**, right in your browser. No install, no image editing.
 
@@ -17,7 +17,7 @@ Made by **Bara'a** ([@br4a](https://github.com/br4a)). Contact on [Discord](http
 
 ## Using your theme
 
-Your theme needs the [VoiceMeeter Chroma](https://github.com/emkaix/voicemeeter-chroma) mod. The zip includes a `HOW_TO_INSTALL.txt`, or use the one-click installer from [Voicemeeter Chroma Themes](https://github.com/br4a/voicemeeter-chroma-themes).
+Your theme needs the [VoiceMeeter Chroma](https://github.com/emkaix/voicemeeter-chroma) mod. The zip includes a `HOW_TO_INSTALL.txt`, or use the one-click installer from [VoiceMeeter Skins](https://github.com/br4a/voicemeeter-skins).
 
 ## License
 
