@@ -1,6 +1,17 @@
 # VoiceMeeter Customizer
 
-Design your own theme for **Voicemeeter Banana** and **Voicemeeter Potato**, right in your browser. No install, no image editing.
+<h3 align="center">Your mixer. Your colours. Your vibe. 🎨🔥</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/runs%20in-your%20browser-ff2bd6?style=for-the-badge" alt="Runs in your browser">
+  <img src="https://img.shields.io/badge/Voicemeeter-Banana%20%7C%20Potato-9d4edd?style=for-the-badge" alt="Banana and Potato">
+  <img src="https://img.shields.io/badge/install-one%20click-39ff14?style=for-the-badge&labelColor=1a1a1a" alt="One-click install">
+  <img src="https://img.shields.io/badge/price-free-e8b923?style=for-the-badge" alt="Free">
+</p>
+
+Stop settling for a theme someone else made. **Build your own Voicemeeter look in minutes**, right in your browser: pick every colour, square or round knobs, and watch **your own Voicemeeter** change live as you play with it. 😎
+
+No install. No Photoshop. No coding. Just pick, preview, download, and **show it off**. ✨
 
 ![Pick colours, change the knobs, download your theme](docs/demo.gif)
 
