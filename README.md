@@ -19,16 +19,6 @@ Made by **Bara'a** ([@br4a](https://github.com/br4a)). Contact on [Discord](http
 
 Your theme needs the [VoiceMeeter Chroma](https://github.com/emkaix/voicemeeter-chroma) mod. The zip includes a `HOW_TO_INSTALL.txt`, or use the one-click installer from [Voicemeeter Chroma Themes](https://github.com/br4a/voicemeeter-chroma-themes).
 
-## Run it locally
-
-The page loads images, so open it through a web server instead of double-clicking `index.html`:
-
-```
-python -m http.server 8765
-```
-
-Then open http://127.0.0.1:8765
-
 ## License
 
 © 2026 Bara'a (br4a). Released under the [MIT License](LICENSE).
