@@ -4,7 +4,6 @@ Design your own theme for **Voicemeeter Banana** and **Voicemeeter Potato**, rig
 
 Made by **Bara'a** ([@br4a](https://github.com/br4a)). Contact on [Discord](https://discord.com/users/85310285262356480).
 
-![Pick colours, change the knobs, download your theme](docs/demo.gif)
 
 ## What you can do
 
