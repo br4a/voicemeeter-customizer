@@ -40,4 +40,6 @@ Your original Voicemeeter files are never changed, and **Restore original Voicem
 
 © 2026 Bara'a (br4a). Released under the [MIT License](LICENSE).
 
-The installer includes the [VoiceMeeter Chroma](https://github.com/emkaix/voicemeeter-chroma) mod by emkaix (GPL-3.0). Voicemeeter belongs to VB-Audio Software. This project is unofficial.
+**Voicemeeter** and its name, logo and user interface are owned by [VB-Audio Software](https://vb-audio.com). This project is **not an official VB-Audio release** and is not affiliated with, endorsed by or supported by VB-Audio.
+
+The **VoiceMeeter Chroma** mod belongs to [emkaix](https://github.com/emkaix/voicemeeter-chroma) (GPL-3.0).
