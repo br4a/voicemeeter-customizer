@@ -138,16 +138,23 @@ function toBmp(imgData) {
 }
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
-function makeZip(files) {   // files: [{name, data:Uint8Array}]
+async function deflate(data) {      // raw DEFLATE via the browser; falls back to storing
+  if (typeof CompressionStream === "undefined") return null;
+  const cs = new CompressionStream("deflate-raw"), w = cs.writable.getWriter(); w.write(data); w.close();
+  return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+}
+async function makeZip(files) {   // files: [{name, data:Uint8Array}]
   const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
   for (const f of files) {
-    const name = enc.encode(f.name), crc = crc32(f.data), lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
-    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true); dv.setUint32(14, crc, true);
-    dv.setUint32(18, f.data.length, true); dv.setUint32(22, f.data.length, true); dv.setUint16(26, name.length, true); lh.set(name, 30);
+    const name = enc.encode(f.name), crc = crc32(f.data), packed = await deflate(f.data);
+    const useDeflate = packed && packed.length < f.data.length, body = useDeflate ? packed : f.data, method = useDeflate ? 8 : 0;
+    const lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true); dv.setUint16(8, method, true); dv.setUint32(14, crc, true);
+    dv.setUint32(18, body.length, true); dv.setUint32(22, f.data.length, true); dv.setUint16(26, name.length, true); lh.set(name, 30);
     const ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
-    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true); cv.setUint32(16, crc, true);
-    cv.setUint32(20, f.data.length, true); cv.setUint32(24, f.data.length, true); cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true); ch.set(name, 46);
-    parts.push(lh, f.data); central.push(ch); offset += lh.length + f.data.length;
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true); cv.setUint16(10, method, true); cv.setUint32(16, crc, true);
+    cv.setUint32(20, body.length, true); cv.setUint32(24, f.data.length, true); cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true); ch.set(name, 46);
+    parts.push(lh, body); central.push(ch); offset += lh.length + body.length;
   }
   const cdSize = central.reduce((a, c) => a + c.length, 0), end = new Uint8Array(22), ev = new DataView(end.buffer);
   ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true); ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
@@ -246,27 +253,39 @@ function randomTheme() {
   });
   syncInputs(); refresh();
 }
+const INSTALLER_FILES = ["Install.bat", "VoicemeeterThemes.ps1", "vendor/vmchroma/addimport32.exe", "vendor/vmchroma/addimport64.exe",
+  "vendor/vmchroma/vmchroma32.dll", "vendor/vmchroma/vmchroma64.dll", "vendor/vmchroma/vmchroma.yaml", "vendor/vmchroma/LICENSE.txt", "vendor/vmchroma/SOURCE.txt"];
 async function exportTheme() {
   const btn = document.getElementById("export"), name = (document.getElementById("name").value || "my_theme").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "my_theme";
   btn.disabled = true; btn.textContent = "Building...";
   await new Promise(r => setTimeout(r, 30));
-  const eng = new Engine(state), enc = new TextEncoder(), files = [];
-  files.push({ name: `${name}/colors.yaml`, data: enc.encode(buildYaml(template, state, eng)) });
-  for (const ed of Object.keys(EDITIONS)) for (const f of EDITIONS[ed].files) {
-    const c = render(ed, f, eng); files.push({ name: `${name}/${ed}/${f}.bmp`, data: toBmp(c.getContext("2d").getImageData(0, 0, c.width, c.height)) });
+  const eng = new Engine(state), enc = new TextEncoder(), root = "", files = [];
+  // one-click installer + the bundled VoiceMeeter Chroma mod (same package as VoiceMeeter Skins)
+  for (const f of INSTALLER_FILES) {
+    const data = new Uint8Array(await (await fetch(`assets/installer/${f}`)).arrayBuffer());
+    const dest = f === "Install.bat" ? "Install.bat" : f === "VoicemeeterThemes.ps1" ? "installer/VoicemeeterThemes.ps1" : f;
+    files.push({ name: root + dest, data });
   }
-  files.push({ name: "HOW_TO_INSTALL.txt", data: enc.encode(
-`1. Copy the folder "${name}" to Documents\\Voicemeeter\\themes\\
-   (with OneDrive: OneDrive\\Documents\\Voicemeeter\\themes\\)
-2. Open Documents\\Voicemeeter\\vmchroma.yaml and set:
-   theme:
-     banana: ${name}
-     potato: ${name}
-3. Restart Voicemeeter with VoiceMeeter Chroma (https://github.com/emkaix/voicemeeter-chroma).
+  files.push({ name: `${root}themes/${name}/colors.yaml`, data: enc.encode(buildYaml(template, state, eng)) });
+  for (const ed of Object.keys(EDITIONS)) for (const f of EDITIONS[ed].files) {
+    const c = render(ed, f, eng); files.push({ name: `${root}themes/${name}/${ed}/${f}.bmp`, data: toBmp(c.getContext("2d").getImageData(0, 0, c.width, c.height)) });
+  }
+  // thumbnail for the installer window
+  const pc = document.getElementById("preview"), tc = document.createElement("canvas"); tc.width = 300; tc.height = Math.round(pc.height * 300 / pc.width);
+  tc.getContext("2d").drawImage(pc, 0, 0, tc.width, tc.height);
+  const thumb = await new Promise(r => tc.toBlob(r, "image/jpeg", 0.88));
+  files.push({ name: `${root}installer/thumbs/${name}.jpg`, data: new Uint8Array(await thumb.arrayBuffer()) });
+  files.push({ name: `${root}HOW_TO_INSTALL.txt`, data: enc.encode(
+`1. Extract this zip (right-click > Extract All).
+2. Double-click Install.bat and click Yes.
+3. Your theme "${name}" is already selected. Press Apply. Done!
 
-Made with VoiceMeeter Customizer by Bara'a (br4a).
+Everything is included (the VoiceMeeter Chroma mod too). Your original Voicemeeter files are never changed,
+and "Restore original Voicemeeter" puts everything back.
+
+Made with VoiceMeeter Customizer by Bara'a (br4a) - https://github.com/br4a
 `) });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(makeZip(files)); a.download = `${name}.zip`; a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(await makeZip(files)); a.download = `${name}.zip`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   btn.disabled = false; btn.textContent = "Download theme";
 }
