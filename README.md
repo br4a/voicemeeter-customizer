@@ -9,9 +9,7 @@
   <img src="https://img.shields.io/badge/price-free-e8b923?style=for-the-badge" alt="Free">
 </p>
 
-Stop settling for a theme someone else made. **Build your own Voicemeeter look in minutes**, right in your browser: pick every colour, square or round knobs, and watch **your own Voicemeeter** change live as you play with it. 😎
-
-No install. No Photoshop. No coding. Just pick, preview, download, and **show it off**. ✨
+Build your own Voicemeeter look right in your browser. Pick your colours, choose the knobs, and see it live on **your own Voicemeeter**. ✨
 
 ![Pick colours, change the knobs, download your theme](docs/demo.gif)
 
