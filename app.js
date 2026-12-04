@@ -1,4 +1,4 @@
-// VoiceMeeter Customizer - by Bara'a (br4a)
+// VoiceMeeter Customizer - by br4a
 // Recolours the CC0 Catppuccin Mocha atlas for VoiceMeeter Chroma in the browser and exports a ready theme.
 "use strict";
 
@@ -283,7 +283,7 @@ async function exportTheme() {
 Everything is included (the VoiceMeeter Chroma mod too). Your original Voicemeeter files are never changed,
 and "Uninstall" puts everything back.
 
-Made with VoiceMeeter Customizer by Bara'a (br4a) - https://github.com/br4a
+Made with VoiceMeeter Customizer by br4a - https://github.com/br4a
 `) });
   const a = document.createElement("a"); a.href = URL.createObjectURL(await makeZip(files)); a.download = `${name}.zip`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);

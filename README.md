@@ -38,13 +38,13 @@ Your original Voicemeeter files are never changed, and **Uninstall** puts everyt
 
 ## License
 
-© 2026 Bara'a (br4a). Released under the [MIT License](LICENSE).
+© 2026 br4a. Released under the [MIT License](LICENSE).
 
 > [!IMPORTANT]
 > This project is **not an official VB-Audio release**. It is not affiliated with, endorsed by or supported by VB-Audio Software.
 
 | Component | Owner | License |
 |---|---|---|
-| VoiceMeeter Customizer | [Bara'a (br4a)](https://github.com/br4a) | MIT |
+| VoiceMeeter Customizer | [br4a](https://github.com/br4a) | MIT |
 | VoiceMeeter Chroma mod (included in the installer, unmodified) | [emkaix](https://github.com/emkaix/voicemeeter-chroma) | GPL-3.0 |
 | Voicemeeter, its name, logo and user interface | [VB-Audio Software](https://vb-audio.com) | All rights reserved by VB-Audio |
