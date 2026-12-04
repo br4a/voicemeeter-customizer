@@ -20,7 +20,7 @@ const SLOTS = [
   { key: "teal",      label: "Extra accent",      group: "accent", hint: "Mono, K-buttons, small details" },
 ];
 
-// presets = the 12 themes from github.com/br4a/voicemeeter-skins
+// presets = the 12 themes from github.com/br4a/voicemeeter-themes
 const PRESETS = {
   inferno:        ["Inferno",        "#0a0a0a", "#262626", "#ececec", "#ff1a3c", "#ff4d6d", "#ff7a1a", "#f2f2f2", "#ff1a3c", "#b3001b", "square", 4],
   crimson_night:  ["Crimson Night",  "#0d0707", "#2b1818", "#e8dede", "#c1121f", "#e5383b", "#8d0f1c", "#d9d9d9", "#e5383b", "#660708", "square", 12],
@@ -186,7 +186,7 @@ function render(edition, file, eng) {
 }
 // ---------- "use my Voicemeeter": recolour a screenshot the user pastes / drops ----------
 let custom = null;   // { data: ImageData, fromDefault: bool }
-function detectDefault(img) {     // Voicemeeter's default skin is slate blue (~#2c3d4d), Catppuccin is violet-grey (~#1e1e2e)
+function detectDefault(img) {     // Voicemeeter's default look is slate blue (~#2c3d4d), Catppuccin is violet-grey (~#1e1e2e)
   let slate = 0, cat = 0; const d = img.data;
   for (let i = 0; i < d.length; i += 4 * 37) {
     const [h, s, v] = rgb2hsv(d[i], d[i + 1], d[i + 2]);
@@ -260,7 +260,7 @@ async function exportTheme() {
   btn.disabled = true; btn.textContent = "Building...";
   await new Promise(r => setTimeout(r, 30));
   const eng = new Engine(state), enc = new TextEncoder(), root = "", files = [];
-  // one-click installer + the bundled VoiceMeeter Chroma mod (same package as VoiceMeeter Skins)
+  // one-click installer + the bundled VoiceMeeter Chroma mod (same package as VoiceMeeter Themes)
   for (const f of INSTALLER_FILES) {
     const data = new Uint8Array(await (await fetch(`assets/installer/${f}`)).arrayBuffer());
     const dest = f === "Install.bat" ? "Install.bat" : f === "VoicemeeterThemes.ps1" ? "installer/VoicemeeterThemes.ps1" : f;
