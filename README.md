@@ -36,6 +36,8 @@ Your original Voicemeeter files are never changed, and **Uninstall** puts everyt
 > [!NOTE]
 > Windows may say "Windows protected your PC" because the installer is not code-signed. Click **More info** > **Run anyway**.
 
+Something not working as expected? Check the [known issues](https://github.com/br4a/voicemeeter-skins#-known-issues).
+
 ## License
 
 © 2026 br4a. Released under the [MIT License](LICENSE).
