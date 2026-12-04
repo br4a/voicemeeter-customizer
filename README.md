@@ -11,6 +11,8 @@
 
 Build your own Voicemeeter look right in your browser. Pick your colours, choose the knobs, and see it live on **your own Voicemeeter**. ✨
 
+<h2 align="center"><a href="https://br4a.github.io/voicemeeter-customizer/">▶ Open VoiceMeeter Customizer</a></h2>
+
 ![Pick colours, change the knobs, download your theme](docs/demo.gif)
 
 
