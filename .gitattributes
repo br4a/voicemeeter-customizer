@@ -2,3 +2,4 @@
 *.bmp binary
 # the bundled installer is shared with VoiceMeeter Themes, not part of this tool's own code
 assets/installer/** linguist-vendored
+assets/installer/** linguist-detectable=false
