@@ -31,7 +31,7 @@ Everything you need is in the zip you download. Nothing else to install. ✨
 2. Double-click **`Install.bat`** and click **Yes**.
 3. Your theme is already selected. Press **Apply**. Done! 🎉
 
-Your original Voicemeeter files are never changed, and **Restore original Voicemeeter** puts everything back.
+Your original Voicemeeter files are never changed, and **Uninstall** puts everything back.
 
 > [!NOTE]
 > Windows may say "Windows protected your PC" because the installer is not code-signed. Click **More info** > **Run anyway**.

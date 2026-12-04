@@ -281,7 +281,7 @@ async function exportTheme() {
 3. Your theme "${name}" is already selected. Press Apply. Done!
 
 Everything is included (the VoiceMeeter Chroma mod too). Your original Voicemeeter files are never changed,
-and "Restore original Voicemeeter" puts everything back.
+and "Uninstall" puts everything back.
 
 Made with VoiceMeeter Customizer by Bara'a (br4a) - https://github.com/br4a
 `) });
