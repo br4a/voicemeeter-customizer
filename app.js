@@ -200,9 +200,13 @@ async function useScreenshot(blob) {
   const img = await loadImage(URL.createObjectURL(blob)), c = document.createElement("canvas");
   c.width = img.width; c.height = img.height; const x = c.getContext("2d"); x.drawImage(img, 0, 0);
   const data = x.getImageData(0, 0, img.width, img.height);
-  custom = { data, fromDefault: detectDefault(data) };
+  custom = lastShot = { data, fromDefault: detectDefault(data) };
+  showShotMode();
+}
+let lastShot = null;   // the last Voicemeeter image (the sample or your own), so you can always switch back to it
+function showShotMode() {
   document.getElementById("mode").textContent = `Previewing your Voicemeeter (${custom.fromDefault ? "default look" : "Catppuccin look"} detected)`;
-  document.getElementById("sheetBtn").hidden = false; refresh();
+  const b = document.getElementById("sheetBtn"); b.hidden = false; b.textContent = "Show theme sheet"; refresh();
 }
 function initScreenshotInput() {
   document.addEventListener("paste", e => { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/")); if (it) useScreenshot(it.getAsFile()); });
@@ -211,9 +215,11 @@ function initScreenshotInput() {
   stage.addEventListener("dragleave", () => stage.classList.remove("drop"));
   stage.addEventListener("drop", e => { e.preventDefault(); stage.classList.remove("drop"); useScreenshot(e.dataTransfer.files[0]); });
   document.getElementById("file").addEventListener("change", e => useScreenshot(e.target.files[0]));
-  document.getElementById("sheetBtn").addEventListener("click", () => {
-    custom = null; document.getElementById("sheetBtn").hidden = true;
-    document.getElementById("mode").textContent = "Previewing the theme sheet"; refresh();
+  document.getElementById("sheetBtn").addEventListener("click", () => {   // toggles between the theme sheet and your Voicemeeter
+    if (custom) {
+      custom = null; document.getElementById("sheetBtn").textContent = "Show my Voicemeeter";
+      document.getElementById("mode").textContent = "Previewing the theme sheet"; refresh();
+    } else if (lastShot) { custom = lastShot; showShotMode(); }
   });
 }
 
@@ -322,7 +328,7 @@ function buildUI() {
   applyPreset("inferno");
   // default preview: a real Voicemeeter screenshot (falls back to the theme sheet if missing)
   try { const r = await fetch("assets/sample_voicemeeter.png"); if (r.ok) await useScreenshot(await r.blob()); } catch (e) {}
-  window.studio = { state, randomTheme, syncInputs, refresh, showSheet: () => document.getElementById("sheetBtn").click() };
+  window.studio = { state, randomTheme, syncInputs, refresh, showSheet: () => { if (custom) document.getElementById("sheetBtn").click(); } };
   if (new URLSearchParams(location.search).has("demo")) {
     await new Promise(ok => { const s = document.createElement("script"); s.src = "demo.js"; s.onload = ok; document.body.appendChild(s); });
     await window.runDemo();
