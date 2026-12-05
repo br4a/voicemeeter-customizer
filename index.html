@@ -61,6 +61,15 @@
   .huepop { position: fixed; z-index: 98; width: 244px; height: 34px; padding: 8px; background: #1b1b22; border: 1px solid #3a3a46; border-radius: 10px; box-shadow: 0 10px 30px #000a; }
   .huebar { height: 16px; border-radius: 8px; background: linear-gradient(90deg, red, #ff0, lime, cyan, blue, #f0f, red); }
   .huek { position: absolute; top: 6px; width: 12px; height: 20px; border-radius: 4px; border: 2px solid #fff; box-shadow: 0 0 0 1px #000; }
+  .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pic { position: relative; display: grid; gap: 3px; cursor: pointer; font-size: 11px; color: var(--muted); text-align: center; }
+  .pic i { display: grid; place-items: center; aspect-ratio: 8 / 7; border: 1px dashed #3a3a46; border-radius: 8px; background: #1b1b22 center / cover; font-style: normal; }
+  .pic i::after { content: "+"; font-size: 20px; color: #6b6b78; }
+  .pic.set i { border: 1px solid var(--acc); } .pic.set i::after { content: none; }
+  .pic:hover i { border-color: var(--acc); }
+  .pic button { display: none; position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: #000; color: #fff; font-size: 11px; cursor: pointer; }
+  .pic.set button { display: block; }
+  .pic small { display: block; font-size: 10px; color: #6b6b78; }
   .toast { position: fixed; right: 24px; bottom: 24px; background: #1f9d55; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; box-shadow: 0 10px 30px #000a; z-index: 97; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } aside { border: 0; } }
 </style>
@@ -99,6 +108,26 @@
     <h2>Labels</h2>
     <div class="slider">Faint labels (Bass, Treble, Delay...)<input type="range" id="labels" min="0" max="100" step="1"></div>
     <p class="note" style="margin-top:4px">Voicemeeter draws these labels itself, so this setting shows up in Voicemeeter, not in the preview.</p>
+
+    <h2>Style</h2>
+    <div class="radios">
+      <label><input type="radio" name="style" value="classic">Classic</label>
+      <label><input type="radio" name="style" value="clean">Clean</label>
+    </div>
+    <p class="note" style="margin-top:6px">Clean removes the divider lines and the logo for a minimal look.</p>
+
+    <h2>Section titles</h2>
+    <div class="slider">Special FX, External FX, Send, Master section...
+      <div class="row" style="align-items:center"><input type="range" id="titles" min="0" max="100" step="1" title="0 = hidden">
+      <input type="color" id="titleColor" title="Title colour" style="width:34px;height:28px;border:1px solid var(--line);border-radius:6px;background:none;padding:0;cursor:pointer;flex:none"></div>
+    </div>
+    <p class="note" style="margin-top:4px">Slide left to fade them out, right to show them clearly. Pick any colour.</p>
+
+    <h2>Pictures</h2>
+    <div class="pics" id="pics"></div>
+    <div style="height:8px"></div>
+    <button class="ghost" id="matchPic" style="width:100%">🎨 Match colours to my picture</button>
+    <p class="note" style="margin-top:6px"><b>Voice</b>, <b>Position</b> and <b>Modulation</b> show on the pan panel of each channel, depending on its mode. <b>Right-click the panel in Voicemeeter</b> to switch a channel's mode, so every channel can show a different picture. <b>Top</b> is the banner, <b>Corner</b> sits under the menu. Bright pictures are dimmed so the controls stay visible.</p>
 
     <h2>Download</h2>
     <input type="text" id="name" placeholder="Theme name, e.g. my_theme" maxlength="32">

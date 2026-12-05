@@ -24,8 +24,28 @@ Build your own Voicemeeter look right in your browser. Pick your colours, choose
 - **Pick every colour:** background, panels, text and six accent colours (buttons, faders, meters, routing buttons...).
 - **Choose the fader knob shape:** round or square, with adjustable corner roundness.
 - **Make faint labels easier to read** (Bass, Treble, Delay...).
+- **Add your own pictures:** click **+ Add image** or **+ Add banner** on the preview. Bright pictures are dimmed automatically so the controls stay visible.
+- **Clean style:** removes the divider lines for a minimal look.
+- **Section titles:** fade them out, make them brighter or give them any colour.
 - **Start from a ready theme** (Inferno, Synthwave, Gold Rush and 9 more) or hit **🎲 Random**.
 - **Download** a ready-to-install zip for both Banana and Potato, with a one-click installer inside.
+
+## 🖼️ Your own pictures
+
+Click **+ Add image** or **+ Add banner** right on the preview and pick a picture. Each spot shows its best size.
+
+![Add your own pictures](docs/pictures.gif)
+
+| Spot | Size (Potato) | Size (Banana) |
+|---|---|---|
+| Channel panels (Position, Voice, Modulation) | 144 × 127 | 144 × 127 |
+| Top banner | 420 × 40 | 440 × 42 |
+| Corner banner | 180 × 60 | 92 × 74 |
+
+> [!TIP]
+> Voicemeeter shows the **Voice** picture on every channel. **Right-click** a channel's panel in Voicemeeter to switch it to **Position** or **Modulation** and show a different picture.
+
+![Right-click the panel to change the picture](docs/right_click.gif)
 
 ## Using your theme
 
@@ -36,6 +56,9 @@ Everything you need is in the zip you download. Nothing else to install. ✨
 3. Your theme is already selected. Press **Apply**. Done! 🎉
 
 Your original Voicemeeter files are never changed, and **Uninstall** puts everything back.
+
+> [!NOTE]
+> **Where is your Voicemeeter?** The installer finds Voicemeeter in its default folder (`C:\Program Files (x86)\VB\Voicemeeter`) or in the folder you picked when you installed it. It can't find it if you **moved** the Voicemeeter folder yourself after installing, or if you use a **portable copy** (copied, not installed). In that case, install Voicemeeter again in the folder you want.
 
 > [!NOTE]
 > Windows may say "Windows protected your PC" because the installer is not code-signed. Click **More info** > **Run anyway**.
