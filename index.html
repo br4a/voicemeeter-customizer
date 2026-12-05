@@ -70,6 +70,8 @@
   .pic button { display: none; position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: #000; color: #fff; font-size: 11px; cursor: pointer; }
   .pic.set button { display: block; }
   .pic small { display: block; font-size: 10px; color: #6b6b78; }
+  .note.good { color: #6fe3a8; } .note.bad { color: #ff9aa8; } .note a { color: #fff; }
+  button.big.ok { background: #1f9d55; }
   .toast { position: fixed; right: 24px; bottom: 24px; background: #1f9d55; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; box-shadow: 0 10px 30px #000a; z-index: 97; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } aside { border: 0; } }
 </style>
@@ -129,13 +131,14 @@
     <button class="ghost" id="matchPic" style="width:100%">🎨 Match colours to my picture</button>
     <p class="note" style="margin-top:6px"><b>Voice</b>, <b>Position</b> and <b>Modulation</b> show on the pan panel of each channel, depending on its mode. <b>Right-click the panel in Voicemeeter</b> to switch a channel's mode, so every channel can show a different picture. <b>Top</b> is the banner, <b>Corner</b> sits under the menu. Bright pictures are dimmed so the controls stay visible.</p>
 
-    <h2>Download</h2>
+    <h2>Get your theme</h2>
     <input type="text" id="name" placeholder="Theme name, e.g. my_theme" maxlength="32">
     <div style="height:10px"></div>
-    <button class="big" id="export">Download theme</button>
-    <p class="note">You get a zip with your theme for <b>both Banana and Potato</b>. It needs the
-      <a href="https://github.com/emkaix/voicemeeter-chroma" target="_blank" rel="noopener">VoiceMeeter Chroma</a> mod.
-      Ready-made themes and a one-click installer: <a href="https://github.com/br4a/voicemeeter-themes" target="_blank" rel="noopener">VoiceMeeter Themes</a>.</p>
+    <button class="big" id="sendApp">Add to BR4A Themes</button>
+    <p class="note" id="appMsg">Goes straight into the <b>BR4A Themes</b> app (My themes), for <b>both Banana and Potato</b>. The app opens if it's closed.</p>
+    <button class="ghost" id="export" style="width:100%">Download zip instead</button>
+    <p class="note">Don't have the app yet? The zip has it inside: extract it and open <code>VoiceMeeterThemes.exe</code>. Themes use the
+      <a href="https://github.com/emkaix/voicemeeter-chroma" target="_blank" rel="noopener">VoiceMeeter Chroma</a> mod (included).</p>
     <p class="note">Not affiliated with VB-Audio.</p>
   </aside>
   <section id="stage">

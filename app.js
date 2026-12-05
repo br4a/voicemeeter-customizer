@@ -430,17 +430,10 @@ function randomTheme() {
 }
 const INSTALLER_FILES = ["VoiceMeeterThemes.exe", "Install.bat", "VoicemeeterThemes.ps1", "vendor/vmchroma/addimport32.exe", "vendor/vmchroma/addimport64.exe",
   "vendor/vmchroma/vmchroma32.dll", "vendor/vmchroma/vmchroma64.dll", "vendor/vmchroma/vmchroma.yaml", "vendor/vmchroma/LICENSE.txt", "vendor/vmchroma/SOURCE.txt"];
-async function exportTheme() {
-  const btn = document.getElementById("export"), name = (document.getElementById("name").value || "my_theme").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "my_theme";
-  btn.disabled = true; btn.textContent = "Building...";
-  await new Promise(r => setTimeout(r, 30));
+const themeName = () => (document.getElementById("name").value || "my_theme").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "my_theme";
+// the theme itself: colors.yaml, the images for Banana and Potato, and a small picture for the app
+async function themeFiles(name) {
   const eng = new Engine(state), enc = new TextEncoder(), root = "", files = [];
-  // one-click installer + the bundled VoiceMeeter Chroma mod (same package as VoiceMeeter Themes)
-  for (const f of INSTALLER_FILES) {
-    const data = new Uint8Array(await (await fetch(`assets/installer/${f}`)).arrayBuffer());
-    const dest = f === "VoicemeeterThemes.ps1" ? "installer/VoicemeeterThemes.ps1" : f;
-    files.push({ name: root + dest, data });
-  }
   files.push({ name: `${root}themes/${name}/colors.yaml`, data: enc.encode(buildYaml(template, state, eng)) });
   for (const ed of Object.keys(EDITIONS)) for (const f of EDITIONS[ed].files) {
     const c = render(ed, f, eng); files.push({ name: `${root}themes/${name}/${ed}/${f}.bmp`, data: toBmp(c.getContext("2d").getImageData(0, 0, c.width, c.height)) });
@@ -450,6 +443,19 @@ async function exportTheme() {
   tc.getContext("2d").drawImage(pc, 0, 0, tc.width, tc.height);
   const thumb = await new Promise(r => tc.toBlob(r, "image/jpeg", 0.88));
   files.push({ name: `${root}installer/thumbs/${name}.jpg`, data: new Uint8Array(await thumb.arrayBuffer()) });
+  return files;
+}
+async function exportTheme() {
+  const btn = document.getElementById("export"), name = themeName(), enc = new TextEncoder(), root = "", files = [];
+  btn.disabled = true; btn.textContent = "Building...";
+  await new Promise(r => setTimeout(r, 30));
+  // the BR4A Themes app + the bundled VoiceMeeter Chroma mod (same package as VoiceMeeter Themes)
+  for (const f of INSTALLER_FILES) {
+    const data = new Uint8Array(await (await fetch(`assets/installer/${f}`)).arrayBuffer());
+    const dest = f === "VoicemeeterThemes.ps1" ? "installer/VoicemeeterThemes.ps1" : f;
+    files.push({ name: root + dest, data });
+  }
+  files.push(...await themeFiles(name));
   files.push({ name: `${root}HOW_TO_INSTALL.txt`, data: enc.encode(
 `1. Extract this zip (right-click > Extract All).
 2. Double-click VoiceMeeterThemes.exe (or Install.bat).
@@ -465,7 +471,33 @@ Made with VoiceMeeter Customizer by br4a - https://github.com/br4a
 `) });
   const a = document.createElement("a"); a.href = URL.createObjectURL(await makeZip(files)); a.download = `${name}.zip`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  btn.disabled = false; btn.textContent = "Download theme";
+  btn.disabled = false; btn.textContent = "Download zip instead";
+}
+
+// ---------- send the theme straight into the BR4A Themes app (it listens on this PC only) ----------
+const APP_URL = "http://127.0.0.1:47321";
+async function sendToApp() {
+  const btn = document.getElementById("sendApp"), msg = document.getElementById("appMsg"), name = themeName();
+  const say = (html, cls) => { msg.innerHTML = html; msg.className = "note " + (cls || ""); };
+  btn.disabled = true; btn.textContent = "Building your theme..."; say("");
+  await new Promise(r => setTimeout(r, 30));
+  const blob = await makeZip(await themeFiles(name));
+  const post = async () => { const r = await fetch(APP_URL + "/add", { method: "POST", body: blob, headers: { "Content-Type": "application/zip" } }); if (!r.ok) throw new Error(); return r.json(); };
+  const done = () => {
+    btn.textContent = "Added to BR4A Themes ✓"; btn.classList.add("ok");
+    say(`<b>${name}</b> is in BR4A Themes &gt; <b>My themes</b>. Press <b>Apply</b> there.`, "good");
+    setTimeout(() => { btn.disabled = false; btn.classList.remove("ok"); btn.textContent = "Add to BR4A Themes"; }, 3500);
+  };
+  try { await post(); return done(); } catch (e) {}
+  // the app is closed: ask Windows to open it, then keep trying for a moment
+  btn.textContent = "Opening BR4A Themes..."; say("If your browser asks to open <b>BR4A Themes</b>, click <b>Open</b>.");
+  location.href = "br4athemes://open";
+  for (let i = 0; i < 25; i++) {
+    await new Promise(r => setTimeout(r, 800));
+    try { await post(); return done(); } catch (e) {}
+  }
+  btn.disabled = false; btn.textContent = "Add to BR4A Themes";
+  say(`Couldn't reach BR4A Themes. Don't have it yet? <a href="https://github.com/br4a/voicemeeter-themes/releases/latest" target="_blank" rel="noopener">Get BR4A Themes</a> (free), then try again. Or use <b>Download zip instead</b>.`, "bad");
 }
 
 function buildUI() {
@@ -512,6 +544,7 @@ function buildUI() {
     const k = PIC_SLOTS.map(p => p[0]).find(k => pics[k]); if (k) { Object.assign(state, coloursFromPicture(pics[k])); syncInputs(); refresh(); }
   });
   document.getElementById("export").addEventListener("click", exportTheme);
+  document.getElementById("sendApp").addEventListener("click", sendToApp);
 }
 
 (async () => {
