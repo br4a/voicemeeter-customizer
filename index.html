@@ -70,6 +70,8 @@
   .pic button { display: none; position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: #000; color: #fff; font-size: 11px; cursor: pointer; }
   .pic.set button { display: block; }
   .pic small { display: block; font-size: 10px; color: #6b6b78; }
+  .note.warn { color: #f0c46a; border-left: 3px solid #f0c46a; padding-left: 8px; }
+  input.need { border-color: #ff4d6d !important; box-shadow: 0 0 0 3px #ff4d6d33; }
   .note.good { color: #6fe3a8; } .note.bad { color: #ff9aa8; } .note a { color: #fff; }
   button.big.ok { background: #1f9d55; }
   .toast { position: fixed; right: 24px; bottom: 24px; background: #1f9d55; color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 600; box-shadow: 0 10px 30px #000a; z-index: 97; }
@@ -133,9 +135,11 @@
 
     <h2>Get your theme</h2>
     <input type="text" id="name" placeholder="Theme name, e.g. my_theme" maxlength="32">
+    <p class="note bad" id="nameMsg" hidden style="margin-top:6px">Give your theme a name first.</p>
     <div style="height:10px"></div>
     <button class="big" id="sendApp">Add to BR4A Themes</button>
     <p class="note" id="appMsg">Goes straight into the <b>BR4A Themes</b> app (My themes), for <b>both Banana and Potato</b>. The app opens if it's closed.</p>
+    <p class="note warn">The first time, your browser may ask to <b>allow access to apps on this device</b> or to <b>open BR4A Themes</b>. Click <b>Allow</b> / <b>Open</b>, otherwise your theme can't reach the app.</p>
     <button class="ghost" id="export" style="width:100%">Download zip instead</button>
     <p class="note">Don't have the app yet? The zip has it inside: extract it and open <code>VoiceMeeterThemes.exe</code>. Themes use the
       <a href="https://github.com/emkaix/voicemeeter-chroma" target="_blank" rel="noopener">VoiceMeeter Chroma</a> mod (included).</p>
@@ -151,6 +155,6 @@
     <span id="loading">Loading...</span><canvas id="preview" aria-label="Theme preview"></canvas>
   </section>
 </main>
-<script src="app.js?v=1.2.0"></script>
+<script src="app.js?v=1.2.1"></script>
 </body>
 </html>

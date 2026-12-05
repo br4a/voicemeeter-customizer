@@ -430,7 +430,14 @@ function randomTheme() {
 }
 const INSTALLER_FILES = ["VoiceMeeterThemes.exe", "Install.bat", "VoicemeeterThemes.ps1", "vendor/vmchroma/addimport32.exe", "vendor/vmchroma/addimport64.exe",
   "vendor/vmchroma/vmchroma32.dll", "vendor/vmchroma/vmchroma64.dll", "vendor/vmchroma/vmchroma.yaml", "vendor/vmchroma/LICENSE.txt", "vendor/vmchroma/SOURCE.txt"];
-const themeName = () => (document.getElementById("name").value || "my_theme").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "my_theme";
+const themeName = () => document.getElementById("name").value.toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
+// a theme needs a name before it is added or downloaded
+function needName() {
+  const el = document.getElementById("name"), msg = document.getElementById("nameMsg");
+  if (themeName()) { el.classList.remove("need"); msg.hidden = true; return false; }
+  el.classList.add("need"); msg.hidden = false; el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" });
+  return true;
+}
 // the theme itself: colors.yaml, the images for Banana and Potato, and a small picture for the app
 async function themeFiles(name) {
   const eng = new Engine(state), enc = new TextEncoder(), root = "", files = [];
@@ -446,6 +453,7 @@ async function themeFiles(name) {
   return files;
 }
 async function exportTheme() {
+  if (needName()) return;
   const btn = document.getElementById("export"), name = themeName(), enc = new TextEncoder(), root = "", files = [];
   btn.disabled = true; btn.textContent = "Building...";
   await new Promise(r => setTimeout(r, 30));
@@ -477,6 +485,7 @@ Made with VoiceMeeter Customizer by br4a - https://github.com/br4a
 // ---------- send the theme straight into the BR4A Themes app (it listens on this PC only) ----------
 const APP_URL = "http://127.0.0.1:47321";
 async function sendToApp() {
+  if (needName()) return;
   const btn = document.getElementById("sendApp"), msg = document.getElementById("appMsg"), name = themeName();
   const say = (html, cls) => { msg.innerHTML = html; msg.className = "note " + (cls || ""); };
   btn.disabled = true; btn.textContent = "Building your theme..."; say("");
@@ -545,6 +554,7 @@ function buildUI() {
   });
   document.getElementById("export").addEventListener("click", exportTheme);
   document.getElementById("sendApp").addEventListener("click", sendToApp);
+  document.getElementById("name").addEventListener("input", () => { if (themeName()) { document.getElementById("name").classList.remove("need"); document.getElementById("nameMsg").hidden = true; } });
 }
 
 (async () => {
