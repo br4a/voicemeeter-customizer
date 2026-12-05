@@ -7,11 +7,15 @@
   <img src="https://img.shields.io/badge/Voicemeeter-Banana%20%7C%20Potato-9d4edd?style=for-the-badge" alt="Banana and Potato">
   <img src="https://img.shields.io/badge/install-one%20click-39ff14?style=for-the-badge&labelColor=1a1a1a" alt="One-click install">
   <img src="https://img.shields.io/badge/price-free-e8b923?style=for-the-badge" alt="Free">
+  <a href="https://github.com/br4a/voicemeeter-themes/discussions/categories/show-and-tell"><img src="https://img.shields.io/badge/community-themes-46c48c?style=for-the-badge" alt="Community themes"></a>
 </p>
 
 Build your own Voicemeeter look right in your browser. Pick your colours, choose the knobs, and see it live on **your own Voicemeeter**. ✨
 
 <h2 align="center"><a href="https://br4a.github.io/voicemeeter-customizer/">▶ Open VoiceMeeter Customizer</a></h2>
+
+<h3 align="center">🌍 <a href="https://github.com/br4a/voicemeeter-themes/discussions/categories/show-and-tell">Community themes</a>: find themes people made, and share yours</h3>
+<p align="center">The project is brand new, so there may not be many themes there yet.<br>Didn't find one you like? Make your own and be one of the first to share it! :)</p>
 
 <p align="center">Want ready-made themes with a one-click installer? See <b><a href="https://github.com/br4a/voicemeeter-themes">VoiceMeeter Themes</a></b> (12 themes for Standard, Banana and Potato).</p>
 
