@@ -35,7 +35,7 @@
   const st = step[2](p);
 
   window.runDemo = async () => {
-    document.body.classList.add("demo");
+    document.body.classList.add("demo"); window.studio.state.raw = false;
     // cursor targets are measured BEFORE the state changes (some buttons hide after being clicked)
     const at0 = x => typeof x === "string" ? center(x) : x;
     const curPos = at0(st.cur), fromPos = st.from ? at0(st.from) : null;

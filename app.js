@@ -47,6 +47,7 @@ const SLOTS = [
 
 // presets = the 12 themes from github.com/br4a/voicemeeter-themes
 const PRESETS = {
+  original:       ["Voicemeeter original", "#2c3d4d", "#3e5466", "#dfe6ec", "#70c399", "#f8634d", "#f8a04d", "#68e6fa", "#70c399", "#5f707c", "round", 0],
   inferno:        ["Inferno",        "#0a0a0a", "#262626", "#ececec", "#ff1a3c", "#ff4d6d", "#ff7a1a", "#f2f2f2", "#ff1a3c", "#b3001b", "square", 4],
   crimson_night:  ["Crimson Night",  "#0d0707", "#2b1818", "#e8dede", "#c1121f", "#e5383b", "#8d0f1c", "#d9d9d9", "#e5383b", "#660708", "square", 12],
   ronin:          ["Ronin",          "#0f0f0f", "#303030", "#f0f0f0", "#f5f5f5", "#ff2d2d", "#ff2d2d", "#ff2d2d", "#ff2d2d", "#9e9e9e", "square", 4],
@@ -262,7 +263,7 @@ function coloursFromPicture(img) {              // a matching palette: darkest, 
   const p1 = ranked[0]?.c || light, second = ranked.find(B => B.w > ranked[0].w * 0.5 && Math.min(Math.abs(B.i - ranked[0].i), 12 - Math.abs(B.i - ranked[0].i)) >= 2);
   const p2 = second?.c || light, bg = mix(dark, [0, 0, 0], 0.7);
   return { bg: rgb2hex(bg), panel: rgb2hex(mix(mix(bg, [255, 255, 255], 0.1), p1, 0.12)), text: rgb2hex(mix(light, [255, 255, 255], 0.3)),
-    primary: rgb2hex(p1), secondary: rgb2hex(p2), peach: rgb2hex(p2), yellow: rgb2hex(mix(light, [255, 255, 255], 0.3)), green: rgb2hex(p1), teal: rgb2hex(mix(p1, light, 0.4)) };
+    raw: false, primary: rgb2hex(p1), secondary: rgb2hex(p2), peach: rgb2hex(p2), yellow: rgb2hex(mix(light, [255, 255, 255], 0.3)), green: rgb2hex(p1), teal: rgb2hex(mix(p1, light, 0.4)) };
 }
 
 // ---------- colors.yaml ----------
@@ -388,7 +389,7 @@ function refresh() {
     if (custom) {
       const eng = new Engine(state); eng.fromDefault = custom.fromDefault;
       canvas.width = custom.data.width; canvas.height = custom.data.height; const cx = canvas.getContext("2d", { willReadFrequently: true });
-      cx.putImageData(eng.recolor(custom.data), 0, 0); decorateShot(cx, custom.data, eng);
+      cx.putImageData(state.raw ? custom.data : eng.recolor(custom.data), 0, 0); decorateShot(cx, custom.data, eng);   // raw = Voicemeeter's own colours until you change one
       keepClean(canvas); const map = shotMap(custom.data); if (map) drawHints(cx, map.E, map.s, map.m, true); else hotspots = [];
       return;
     }
@@ -400,7 +401,7 @@ function refresh() {
 }
 function applyPreset(key) {
   const p = PRESETS[key]; SLOTS.forEach((s, i) => state[s.key] = p[i + 1]); state.knob = p[10]; state.radius = p[11]; state.style = p[12] || "classic"; state.titleColor = null;
-  syncInputs(); refresh();
+  state.raw = key === "original"; syncInputs(); refresh();
 }
 function syncInputs() {
   SLOTS.forEach(s => { const el = document.getElementById("c_" + s.key); if (el) el.value = state[s.key]; });
@@ -423,7 +424,7 @@ function randomTheme() {
     bg: hsl(hue, 20, 3 + dark), panel: hsl(hue, 18, 15 + dark), text: hsl(hue, 25, 92),
     primary: hsl(hue, 95, 58), secondary: hsl((hue + 330) % 360, 90, 65), peach: hsl((hue + 30) % 360, 95, 60),
     yellow: hsl((hue + 180) % 360, 70, 75), green: hsl(hue, 90, 55), teal: hsl((hue + 200) % 360, 80, 45),
-    knob: ["square", "square", "round"][Math.floor(Math.random() * 3)], radius: [0, 4, 8, 12][Math.floor(Math.random() * 4)],
+    knob: ["square", "square", "round"][Math.floor(Math.random() * 3)], radius: [0, 4, 8, 12][Math.floor(Math.random() * 4)], raw: false,
   });
   syncInputs(); refresh();
 }
@@ -469,7 +470,7 @@ function buildUI() {
   for (const s of SLOTS) {
     const row = document.createElement("label"); row.className = "slot"; row.title = s.hint || "";
     row.innerHTML = `<input type="color" id="c_${s.key}"><span><b>${s.label}</b>${s.hint ? `<small>${s.hint}</small>` : ""}</span>`;
-    row.querySelector("input").addEventListener("input", e => { state[s.key] = e.target.value; refresh(); });
+    row.querySelector("input").addEventListener("input", e => { state[s.key] = e.target.value; state.raw = false; refresh(); });
     (s.group === "base" ? base : acc).appendChild(row);
   }
   const sel = document.getElementById("preset");
@@ -518,7 +519,7 @@ function buildUI() {
   }
   document.getElementById("loading").remove();
   initScreenshotInput();
-  applyPreset("inferno");
+  applyPreset("original");   // start from how Voicemeeter really looks
   // default preview: a real Voicemeeter screenshot (falls back to the theme sheet if missing)
   try { const r = await fetch("assets/sample_voicemeeter.png"); if (r.ok) await useScreenshot(await r.blob()); } catch (e) {}
   window.studio = { state, pics, loadImage, coloursFromPicture, randomTheme, syncInputs, refresh, showSheet: () => { if (custom) document.getElementById("sheetBtn").click(); } };
