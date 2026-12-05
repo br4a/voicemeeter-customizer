@@ -428,7 +428,7 @@ function randomTheme() {
   });
   syncInputs(); refresh();
 }
-const INSTALLER_FILES = ["Install.bat", "VoicemeeterThemes.ps1", "vendor/vmchroma/addimport32.exe", "vendor/vmchroma/addimport64.exe",
+const INSTALLER_FILES = ["VoiceMeeterThemes.exe", "Install.bat", "VoicemeeterThemes.ps1", "vendor/vmchroma/addimport32.exe", "vendor/vmchroma/addimport64.exe",
   "vendor/vmchroma/vmchroma32.dll", "vendor/vmchroma/vmchroma64.dll", "vendor/vmchroma/vmchroma.yaml", "vendor/vmchroma/LICENSE.txt", "vendor/vmchroma/SOURCE.txt"];
 async function exportTheme() {
   const btn = document.getElementById("export"), name = (document.getElementById("name").value || "my_theme").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "my_theme";
@@ -438,7 +438,7 @@ async function exportTheme() {
   // one-click installer + the bundled VoiceMeeter Chroma mod (same package as VoiceMeeter Themes)
   for (const f of INSTALLER_FILES) {
     const data = new Uint8Array(await (await fetch(`assets/installer/${f}`)).arrayBuffer());
-    const dest = f === "Install.bat" ? "Install.bat" : f === "VoicemeeterThemes.ps1" ? "installer/VoicemeeterThemes.ps1" : f;
+    const dest = f === "VoicemeeterThemes.ps1" ? "installer/VoicemeeterThemes.ps1" : f;
     files.push({ name: root + dest, data });
   }
   files.push({ name: `${root}themes/${name}/colors.yaml`, data: enc.encode(buildYaml(template, state, eng)) });
@@ -452,11 +452,14 @@ async function exportTheme() {
   files.push({ name: `${root}installer/thumbs/${name}.jpg`, data: new Uint8Array(await thumb.arrayBuffer()) });
   files.push({ name: `${root}HOW_TO_INSTALL.txt`, data: enc.encode(
 `1. Extract this zip (right-click > Extract All).
-2. Double-click Install.bat and click Yes.
-3. Your theme "${name}" is already selected. Press Apply. Done!
+2. Double-click VoiceMeeterThemes.exe (or Install.bat).
+3. Your theme "${name}" is already selected in "My themes". Press Apply and click Yes. Done!
 
 Everything is included (the VoiceMeeter Chroma mod too). Your original Voicemeeter files are never changed,
-and "Uninstall" puts everything back.
+and "Uninstall" puts everything back. Your theme stays in "My themes" for next time.
+
+Want to show it? Press "Share my theme" in the app and post it on the community page:
+https://github.com/br4a/voicemeeter-themes/discussions/categories/show-and-tell
 
 Made with VoiceMeeter Customizer by br4a - https://github.com/br4a
 `) });

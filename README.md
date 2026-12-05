@@ -56,8 +56,10 @@ Click **+ Add image** or **+ Add banner** right on the preview and pick a pictur
 Everything you need is in the zip you download. Nothing else to install. ✨
 
 1. Extract the zip (right-click > **Extract All**).
-2. Double-click **`Install.bat`** and click **Yes**.
-3. Your theme is already selected. Press **Apply**. Done! 🎉
+2. Double-click **`VoiceMeeterThemes.exe`** (or `Install.bat`).
+3. Your theme is already selected in **My themes**. Press **Apply** and click **Yes**. Done! 🎉
+
+Your theme stays in **My themes** for next time. Want to show it? Press **Share my theme** in the app and post it on the [community page](https://github.com/br4a/voicemeeter-themes/discussions/categories/show-and-tell) 🌍. You can also **Add theme** there to try themes other people made.
 
 Your original Voicemeeter files are never changed, and **Uninstall** puts everything back.
 
