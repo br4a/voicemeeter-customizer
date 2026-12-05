@@ -13,6 +13,8 @@ Build your own Voicemeeter look right in your browser. Pick your colours, choose
 
 <h2 align="center"><a href="https://br4a.github.io/voicemeeter-customizer/">▶ Open VoiceMeeter Customizer</a></h2>
 
+<p align="center">Want ready-made themes with a one-click installer? See <b><a href="https://github.com/br4a/voicemeeter-themes">VoiceMeeter Themes</a></b> (12 themes for Standard, Banana and Potato).</p>
+
 <p align="center">Prefer to use it offline? Download <b><a href="https://github.com/br4a/voicemeeter-customizer/releases/latest/download/VoiceMeeterCustomizer.zip">VoiceMeeterCustomizer.zip</a></b>, extract it and open <code>index.html</code>.</p>
 
 ![Pick colours, change the knobs, download your theme](docs/demo.gif)
