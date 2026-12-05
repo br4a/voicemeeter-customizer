@@ -81,3 +81,5 @@ Something not working as expected? Check the [known issues](https://github.com/b
 | VoiceMeeter Customizer | [br4a](https://github.com/br4a) | MIT |
 | VoiceMeeter Chroma mod (included in the installer, unmodified) | [emkaix](https://github.com/emkaix/voicemeeter-chroma) | GPL-3.0 |
 | Voicemeeter, its name, logo and user interface | [VB-Audio Software](https://vb-audio.com) | All rights reserved by VB-Audio |
+| Example pictures in the demo GIFs (Jujutsu Kaisen artwork) | Gege Akutami / Shueisha | Not covered by the MIT License. Shown only to demonstrate the pictures feature. All rights reserved by their owners |
+| Pictures you add to your own theme | You | They stay yours. Only use pictures you are allowed to use |
