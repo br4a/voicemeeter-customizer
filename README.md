@@ -44,8 +44,10 @@ Click **+ Add image** or **+ Add banner** right on the preview and pick a pictur
 | Top banner | 420 × 40 | 440 × 42 |
 | Corner banner | 180 × 60 | 92 × 74 |
 
-> [!TIP]
-> Voicemeeter shows the **Voice** picture on every channel. **Right-click** a channel's panel in Voicemeeter to switch it to **Position** or **Modulation** and show a different picture.
+> [!IMPORTANT]
+> **Known issue: the same picture shows on all 5 channels.** This is how Voicemeeter itself works, not a bug in the Customizer. Voicemeeter draws every channel's pan panel from the picture of its mode, so all channels in **Voice** mode show the Voice picture.
+> **Right-click** a channel's panel in Voicemeeter to switch it to **Position** or **Modulation** and show a different picture (up to 3 different pictures).
+> A way to give each channel its own picture may come in a future update.
 
 ![Right-click the panel to change the picture](docs/right_click.gif)
 
